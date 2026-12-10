@@ -7,10 +7,22 @@
 // Résumé : TP Fonction
 //********************************************************************
 #include "fctExo.h"
+#include <iostream>
+
+using namespace std;
 
 int main() {
     // Appel et test de la fonction d'accueil
     AfficherMessageAcceuil();
+
+    double a, b;
+    cout << "Entrez le dividende : ";
+    cin >> a;
+    cout << "Entrez le diviseur : ";
+    cin >> b;
+    double resultat = Diviser(a, b);
+    cout << "Resultat de la division : " << resultat << endl;
+
 
     return 0;
 }
