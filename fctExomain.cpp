@@ -24,6 +24,15 @@ int main() {
     cout << "Resultat de la division : " << resultat << endl;
 
 
+    int maxDevinette;
+    cout << "Entrez la borne maximal (ex: 100) : ";
+    cin >> maxDevinette;
+
+    int nbCoups = CalculerNbCoupsDichoto(maxDevinette);
+    cout << "Nombre de coups maximum par dichotomie : " << nbCoups << endl;
+
+
+
     return 0;
 }
 

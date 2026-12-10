@@ -1,5 +1,6 @@
 #include "fctExo.h"
 #include <iostream>
+#include <cmath>
 
 using namespace std;
 
@@ -7,7 +8,7 @@ using namespace std;
 void AfficherMessageAcceuil() {
     cout << "Bienvenue dans le programme ExoFonction !" << endl;
 }
-
+// Definition de la fonction de division 
 double Diviser(double dividende, double diviseur) {
     if (diviseur == 0.0) {
         cerr << "Erreur : division par zero impossible !" << endl;
@@ -15,4 +16,9 @@ double Diviser(double dividende, double diviseur) {
     }
     return dividende / diviseur;
 
+}
+// Definition de la fonction de dichoto
+int CalculrNbCoupsDichoto(int bornerMax) {
+    if (bornerMax <= 1) return 1;
+    return static_cast<int>(ceil(log(bornerMax)));
 }
