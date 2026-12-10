@@ -123,7 +123,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ExoFonction.cpp" />
+    <ClCompile Include="ftcExo.cpp" />
+    <ClCompile Include="fctExomain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="fctExo.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
