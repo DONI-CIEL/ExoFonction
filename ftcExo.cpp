@@ -18,7 +18,22 @@ double Diviser(double dividende, double diviseur) {
 
 }
 // Definition de la fonction de dichoto
-int CalculrNbCoupsDichoto(int bornerMax) {
+int CalculerNbCoupsDichoto(int bornerMax) {
     if (bornerMax <= 1) return 1;
-    return static_cast<int>(ceil(log(bornerMax)));
+    return static_cast<int>(ceil(log2(bornerMax)));
+}
+
+int CalculerNbCoupsDichotoLog(int borneMax) {
+    if (borneMax <= 1) return 1;
+    return static_cast<int>(ceil(log2(borneMax)));
+}
+
+int CalculerNbCoupsDichotoBoucle(int borneMax) {
+    int coups = 0;
+    int valeur = 1;
+    while (valeur < borneMax) {
+        valeur *= 2;
+        coups++;
+    }
+    return (coups == 0) ? 1 : coups;
 }

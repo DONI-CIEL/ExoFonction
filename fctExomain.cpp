@@ -8,6 +8,7 @@
 //********************************************************************
 #include "fctExo.h"
 #include <iostream>
+#include <chrono>
 
 using namespace std;
 
@@ -30,6 +31,30 @@ int main() {
 
     int nbCoups = CalculerNbCoupsDichoto(maxDevinette);
     cout << "Nombre de coups maximum par dichotomie : " << nbCoups << endl;
+
+
+    const int NB_ITERATIONS = 1000000;
+    int resLog = 0, resBoucle = 0;
+
+    auto startLog = chrono::high_resolution_clock::now();
+    for (int i = 0; i < NB_ITERATIONS; i++) {
+        resLog = CalculerNbCoupsDichotoLog(maxDevinette);
+    }
+    auto stopLog = chrono::high_resolution_clock::now();
+    auto durationLog = chrono::duration_cast<chrono::microseconds>(stopLog - startLog);
+
+    auto startBoucle = chrono::high_resolution_clock::now();
+    for (int i = 0; i < NB_ITERATIONS; i++) {
+        resBoucle = CalculerNbCoupsDichotoBoucle(maxDevinette);
+    }
+    auto stopBoucle = chrono::high_resolution_clock::now();
+    auto durationBoucle = chrono::duration_cast<chrono::microseconds>(stopBoucle - startBoucle);
+
+    cout << "--- Comparatif (1 000 000 appels) ---" << endl;
+    cout << "Resultat Log : " << resLog << " | Resultat Boucle : " << resBoucle << endl;
+    cout << "Temps execution (Log)    : " << durationLog.count() << " microsecondes" << endl;
+    cout << "Temps execution (Boucle) : " << durationBoucle.count() << " microsecondes" << endl;
+
 
 
 

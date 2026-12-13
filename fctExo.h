@@ -9,4 +9,6 @@ double Diviser(double dividende, double diviseur);
 // Déclaration de la fonction de calcul de coups par Dichoto
 int CalculerNbCoupsDichoto(int borneMax);
 
-
+// Déclarations pour le comparatif de performance
+int CalculerNbCoupsDichotoLog(int borneMax);
+int CalculerNbCoupsDichotoBoucle(int borneMax);
